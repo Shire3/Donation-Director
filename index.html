@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Donate to Help People in Need</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Search for a cause and find trusted websites to donate to." />
+  <style>
+    :root {
+      --bg: #000000;
+      --fg: #ffffff;
+      --accent: #ff8800; /* orange */
+      --accent-hover: #ffaa33;
+      --muted: #cccccc;
+      --card-bg: #111111;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--fg);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem 3rem;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 2rem;
+      max-width: 700px;
+    }
+
+    h1 {
+      font-size: 2.2rem;
+      margin-bottom: 0.5rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 2px solid var(--accent);
+      border-radius: 12px;
+      padding: 1.75rem;
+      max-width: 600px;
+      width: 100%;
+      box-shadow: 0 0 20px rgba(255, 136, 0, 0.25);
+    }
+
+    .search-box {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.5rem;
+    }
+
+    input[type="text"] {
+      flex: 1;
+      background: #000000;
+      border: 2px solid var(--accent);
+      color: var(--fg);
+      padding: 0.8rem 1rem;
+      border-radius: 8px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input[type="text"]::placeholder {
+      color: #888888;
+    }
+
+    input[type="text"]:focus {
+      border-color: var(--accent-hover);
+      box-shadow: 0 0 10px rgba(255, 136, 0, 0.3);
+    }
+
+    .btn {
+      background: var(--accent);
+      color: #000000;
+      border: none;
+      font-weight: 700;
+      padding: 0.8rem 1.2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      transition: background 0.2s ease, transform 0.1s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .results-title {
+      font-size: 1.2rem;
+      margin-bottom: 1rem;
+      color: var(--accent);
+    }
+
+    .result-list {
+      list-style: none;
+      display: grid;
+      gap: 0.75rem;
+    }
+
+    .result-item {
+      background: #0a0a0a;
+      border: 1px solid #333333;
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 0.9rem 1rem;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .result-item:hover {
+      border-color: var(--accent);
+      background: #0f0f0f;
+    }
+
+    .result-item a {
+      color: var(--fg);
+      text-decoration: none;
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.25rem;
+    }
+
+    .result-item a:hover {
+      color: var(--accent);
+      text-decoration: underline;
+    }
+
+    .result-desc {
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .no-results {
+      text-align: center;
+      padding: 1.5rem 1rem;
+    }
+
+    .no-results h2 {
+      color: var(--accent);
+      margin-bottom: 0.5rem;
+      font-size: 1.4rem;
+    }
+
+    .no-results p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .quick-links {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    .quick-links a {
+      color: var(--accent);
+      text-decoration: none;
+      margin: 0 0.4rem;
+    }
+
+    .quick-links a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 520px) {
+      h1 {
+        font-size: 1.7rem;
+      }
+      .search-box {
+        flex-direction: column;
+      }
+      .btn {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Find a Cause to Support</h1>
+    <p class="subtitle">Search for a cause and get trusted websites where you can donate.</p>
+  </header>
+
+  <div class="card">
+    <form class="search-box" id="search-form">
+      <input
+        type="text"
+        id="search-input"
+        placeholder="e.g. hunger, education, refugees, climate"
+        autocomplete="off"
+      />
+      <button type="submit" class="btn">Search</button>
+    </form>
+
+    <div id="results-area">
+      <!-- Results or "no results" will be injected here -->
+      <p style="color: var(--muted); font-size: 0.95rem;">
+        Try searching for: <strong>hunger</strong>, <strong>education</strong>, <strong>refugees</strong>,
+        <strong>health</strong>, <strong>climate</strong>, <strong>animals</strong>, or <strong>disaster relief</strong>.
+      </p>
+    </div>
+
+    <div class="quick-links">
+      Browse popular platforms:
+      <a href="https://www.givewell.org/" target="_blank" rel="noopener noreferrer">GiveWell</a> •
+      <a href="https://www.globalgiving.org/" target="_blank" rel="noopener noreferrer">GlobalGiving</a> •
+      <a href="https://www.charitynavigator.org/" target="_blank" rel="noopener noreferrer">Charity Navigator</a>
+    </div>
+  </div>
+
+  <script>
+    // Cause → list of up to 3 donation websites
+    const CAUSE_DATABASE = [
+      {
+        cause: "hunger",
+        aliases: ["food", "famine", "malnutrition", "food security"],
+        sites: [
+          {
+            name: "World Food Programme (WFP)",
+            url: "https://www.wfp.org/donate",
+            desc: "UN agency fighting hunger worldwide and delivering food aid in crises."
+          },
+          {
+            name: "Feeding America",
+            url: "https://www.feedingamerica.org/donate",
+            desc: "Network of food banks tackling hunger across the United States."
+          },
+          {
+            name: "Action Against Hunger",
+            url: "https://www.actionagainsthunger.org/donate",
+            desc: "Global humanitarian organization preventing and treating malnutrition."
+          }
+        ]
+      },
+      {
+        cause: "education",
+        aliases: ["schools", "learning", "literacy", "children education"],
+        sites: [
+          {
+            name: "UNICEF Education",
+            url: "https://www.unicef.org/education/donate",
+            desc: "Supports education for children in crisis and low-income regions."
+          },
+          {
+            name: "Room to Read",
+            url: "https://www.roomtoread.org/donate",
+            desc: "Focuses on literacy and girls’ education in underserved communities."
+          },
+          {
+            name: "Khan Academy (support)",
+            url: "https://khanacademy.org/donate",
+            desc: "Free world-class education for anyone, anywhere."
+          }
+        ]
+      },
+      {
+        cause: "refugees",
+        aliases: ["displaced", "asylum", "migration", "refugee crisis"],
+        sites: [
+          {
+            name: "UNHCR (UN Refugee Agency)",
+            url: "https://www.unhcr.org/donate",
+            desc: "Protects and supports refugees and displaced people worldwide."
+          },
+          {
+            name: "International Rescue Committee (IRC)",
+            url: "https://www.rescue.org/donate",
+            desc: "Helps refugees and people affected by conflict and disaster."
+          },
+          {
+            name: "Refugees International",
+            url: "https://www.refugeesinternational.org/donate",
+            desc: "Advocacy and emergency support for refugees and displaced people."
+          }
+        ]
+      },
+      {
+        cause: "health",
+        aliases: ["medical", "healthcare", "disease", "vaccines", "hospitals"],
+        sites: [
+          {
+            name: "Doctors Without Borders (MSF)",
+            url: "https://www.doctorswithoutborders.org/donate",
+            desc: "Emergency medical aid in conflict zones and disasters."
+          },
+          {
+            name: "Partners In Health",
+            url: "https://www.pih.org/donate",
+            desc: "Brings quality healthcare to impoverished communities."
+          },
+          {
+            name: "Gavi, the Vaccine Alliance",
+            url: "https://www.gavi.org/donate",
+            desc: "Increases access to immunization in low-income countries."
+          }
+        ]
+      },
+      {
+        cause: "climate",
+        aliases: ["environment", "climate change", "global warming", "conservation"],
+        sites: [
+          {
+            name: "The Nature Conservancy",
+            url: "https://www.nature.org/donate",
+            desc: "Protects lands and waters to combat climate change and biodiversity loss."
+          },
+          {
+            name: "350.org",
+            url: "https://350.org/donate",
+            desc: "Global movement building solutions to the climate crisis."
+          },
+          {
+            name: "Cool Earth",
+            url: "https://www.coolearth.org/donate",
+            desc: "Partners with indigenous communities to protect rainforests."
+          }
+        ]
+      },
+      {
+        cause: "animals",
+        aliases: ["animal welfare", "wildlife", "animal rights", "endangered species"],
+        sites: [
+          {
+            name: "World Wildlife Fund (WWF)",
+            url: "https://www.worldwildlife.org/donate",
+            desc: "Conserves endangered species and protects habitats worldwide."
+          },
+          {
+            name: "ASPCA",
+            url: "https://www.aspca.org/donate",
+            desc: "Protects animals from cruelty and advocates for animal welfare."
+          },
+          {
+            name: "WildAid",
+            url: "https://wildaid.org/donate",
+            desc: "Works to end illegal wildlife trade and protect marine life."
+          }
+        ]
+      },
+      {
+        cause: "disaster relief",
+        aliases: ["disasters", "emergency relief", "humanitarian", "earthquake", "flood"],
+        sites: [
+          {
+            name: "International Federation of Red Cross",
+            url: "https://www.ifrc.org/donate",
+            desc: "Coordinates global disaster response and community resilience."
+          },
+          {
+            name: "Direct Relief",
+            url: "https://www.directrelief.org/donate",
+            desc: "Delivers medical aid in disasters and humanitarian crises."
+          },
+          {
+            name: "GlobalGiving Disaster Relief",
+            url: "https://www.globalgiving.org/disaster-relief/",
+            desc: "Funds vetted local organizations responding to specific disasters."
+          }
+        ]
+      },
+      {
+        cause: "poverty",
+        aliases: ["economic development", "poor", "low income", "development"],
+        sites: [
+          {
+            name: "GiveWell Top Charities",
+            url: "https://www.givewell.org/charities/top-charities",
+            desc: "Highly effective charities tackling extreme poverty."
+          },
+          {
+            name: "GiveDirectly",
+            url: "https://www.givedirectly.org/donate",
+            desc: "Direct cash transfers to people living in extreme poverty."
+          },
+          {
+            name: "BRAC",
+            url: "https://www.brac.net/donate",
+            desc: "Large global development organization fighting poverty."
+          }
+        ]
+      }
+    ];
+
+    function normalize(text) {
+      return text.toLowerCase().trim();
+    }
+
+    function searchCauses(query) {
+      const q = normalize(query);
+      if (!q) return [];
+
+      const matches = [];
+
+      for (const entry of CAUSE_DATABASE) {
+        // Check main cause name
+        if (entry.cause.includes(q)) {
+          matches.push(entry);
+          continue;
+        }
+        // Check aliases
+        if (entry.aliases.some(a => a.includes(q) || q.includes(a))) {
+          matches.push(entry);
+        }
+      }
+
+      // Limit to first 3 matching causes, each with up to 3 sites
+      return matches.slice(0, 3);
+    }
+
+    function renderResults(query) {
+      const resultsArea = document.getElementById("results-area");
+      const matches = searchCauses(query);
+
+      if (matches.length === 0) {
+        resultsArea.innerHTML = `
+          <div class="no-results">
+            <h2>No matching cause found</h2>
+            <p>
+              We couldn’t find a specific cause for “${escapeHtml(query)}”.
+              Try a different keyword like <strong>hunger</strong>, <strong>education</strong>,
+              <strong>refugees</strong>, <strong>health</strong>, <strong>climate</strong>,
+              <strong>animals</strong>, or <strong>disaster relief</strong>.
+            </p>
+          </div>
+        `;
+        return;
+      }
+
+      let html = '';
+
+      for (const entry of matches) {
+        const sites = entry.sites.slice(0, 3);
+        html += `<h3 class="results-title" style="margin-top: 1.25rem;">${capitalize(entry.cause)}</h3>`;
+        html += `<ul class="result-list">`;
+        for (const site of sites) {
+          html += `
+            <li class="result-item">
+              <a href="${escapeHtml(site.url)}" target="_blank" rel="noopener noreferrer">
+                ${escapeHtml(site.name)}
+              </a>
+              <div class="result-desc">${escapeHtml(site.desc)}</div>
+            </li>
+          `;
+        }
+        html += `</ul>`;
+      }
+
+      resultsArea.innerHTML = html;
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function capitalize(str) {
+      return str.charAt(0).toUpperCase() + str.slice(1);
+    }
+
+    const searchForm = document.getElementById("search-form");
+    const searchInput = document.getElementById("search-input");
+
+    searchForm.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const query = searchInput.value.trim();
+      if (!query) return;
+      renderResults(query);
+    });
+
+    // Optional: allow pressing Enter in the input to trigger search (already handled by form)
+  </script>
+</body>
+</html>
